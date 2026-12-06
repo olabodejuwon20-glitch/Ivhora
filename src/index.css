@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-canvas-white: #FFFFFF;
+  --color-canvas-cream: #F8F4EE;
+  --color-canvas-warm: #FFF5E6;
+  --color-surface-input: #E9E4DD;
+  --color-ink: #2B1116;
+  --color-ink-dark: #151515;
+  --color-secondary: #6E5D5F;
+  --color-muted: #918A82;
+  --color-border-subtle: #E2D9D0;
+  --color-border-strong: #8C837A;
+
+  --color-burgundy: #660013;
+  --color-burgundy-hover: #4D000E;
+  --color-burgundy-pressed: #330009;
+  --color-burgundy-deep: #38000B;
+  --color-garnet: #9E1B28;
+
+  --color-status-success: #286249;
+  --color-status-warning: #805915;
+  --color-status-error: #A33827;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas-cream);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+}
+
+/* Studio editorial motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-stagger {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle editorial link underline sweep */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Editorial inline input baseline */
+.inline-prose-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #8C837A;
+  padding: 2px 6px 4px;
+  color: #660013;
+  font-family: var(--font-display);
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: 0;
+}
+
+.inline-prose-input::placeholder {
+  color: #918A82;
+  font-weight: 600;
+}
+
+.inline-prose-input:hover {
+  border-bottom-color: #2B1116;
+}
+
+.inline-prose-input:focus {
+  border-bottom-color: #660013;
+  background-color: rgba(248, 244, 238, 0.65);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus ring matching IVHORA Design System: 2px ink boundary with 3px white outer clearance */
+.ivhora-focus:focus-visible {
+  outline: 2px solid #2B1116;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-stagger {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
