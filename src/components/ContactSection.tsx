@@ -53,7 +53,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
   )}`;
 
   return (
-    <section id="contact" className="bg-[#F8F4EE] py-20 md:py-24">
+    <section id="contact" className="bg-[#F8F4EE] py-20 md:py-28 border-t border-[#E2D9D0]">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Info & Immediate WhatsApp Card */}

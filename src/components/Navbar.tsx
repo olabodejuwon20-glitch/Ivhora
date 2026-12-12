@@ -21,13 +21,12 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F8F4EE]/95 backdrop-blur-md border-b border-[#E2D9D0]/80">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-10 h-[76px] flex items-center justify-between gap-6">
-        {/* IVHORA Pill Logo */}
+    <header className="sticky top-0 z-40 bg-[#F8F4EE]/92 backdrop-blur-md border-b border-[#E2D9D0]">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10 h-[78px] flex items-center justify-between gap-6">
         <Link
           to="/"
           aria-label="IVHORA Home"
-          className="ivhora-focus inline-flex items-center rounded-full shrink-0"
+          className="ivhora-focus inline-flex items-center rounded-full shrink-0 transition-transform hover:scale-[1.02]"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           <img
@@ -39,55 +38,52 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Centered Desktop Nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8 text-[14px] font-medium text-[#6E5D5F]"
+          className="hidden md:flex items-center gap-9 text-[14px] font-medium text-[#6E5D5F]"
         >
           <button
             type="button"
             onClick={() => handleSectionLink('services')}
-            className="ivhora-focus hover:text-[#2B1116] transition-colors cursor-pointer"
+            className="ivhora-focus editorial-link hover:text-[#2B1116] transition-colors cursor-pointer"
           >
             Services
           </button>
           <button
             type="button"
-            onClick={() => handleSectionLink('process')}
-            className="ivhora-focus hover:text-[#2B1116] transition-colors cursor-pointer"
-          >
-            Process
-          </button>
-          <button
-            type="button"
             onClick={() => handleSectionLink('about')}
-            className="ivhora-focus hover:text-[#2B1116] transition-colors cursor-pointer"
+            className="ivhora-focus editorial-link hover:text-[#2B1116] transition-colors cursor-pointer"
           >
             About
           </button>
           <button
             type="button"
+            onClick={() => handleSectionLink('process')}
+            className="ivhora-focus editorial-link hover:text-[#2B1116] transition-colors cursor-pointer"
+          >
+            Process
+          </button>
+          <button
+            type="button"
             onClick={() => handleSectionLink('faq')}
-            className="ivhora-focus hover:text-[#2B1116] transition-colors cursor-pointer"
+            className="ivhora-focus editorial-link hover:text-[#2B1116] transition-colors cursor-pointer"
           >
             FAQ
           </button>
         </nav>
 
-        {/* Right Primary Pill CTA */}
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden md:flex items-center gap-3 shrink-0">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="ivhora-focus inline-flex items-center gap-2 h-[42px] px-5 rounded-full bg-[#800A19] hover:bg-[#660013] active:bg-[#4D000E] text-[#FFF5E6] text-[13px] font-medium transition-colors shadow-xs"
+            className="ivhora-focus inline-flex items-center gap-2 h-[42px] px-5 rounded-full bg-[#800A19] hover:bg-[#660013] active:bg-[#4D000E] text-[#FFF5E6] text-[13px] font-medium transition-all"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>Chat on WhatsApp</span>
           </a>
         </div>
 
-        {/* Mobile Menu Trigger */}
         <button
           type="button"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -99,7 +95,6 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden bg-[#F8F4EE] border-t border-[#E2D9D0] px-6 py-5 flex flex-col gap-3">
           <button
@@ -111,17 +106,17 @@ export function Navbar() {
           </button>
           <button
             type="button"
-            onClick={() => handleSectionLink('process')}
-            className="text-left py-2 text-[15px] font-medium text-[#2B1116]"
-          >
-            Process
-          </button>
-          <button
-            type="button"
             onClick={() => handleSectionLink('about')}
             className="text-left py-2 text-[15px] font-medium text-[#2B1116]"
           >
             About
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSectionLink('process')}
+            className="text-left py-2 text-[15px] font-medium text-[#2B1116]"
+          >
+            Process
           </button>
           <button
             type="button"
