@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MessageCircle, Play } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { ServicesSection } from '../components/ServicesSection';
+import { AboutSection } from '../components/AboutSection';
 import { WhyIvhoraSection } from '../components/WhyIvhoraSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
@@ -97,7 +98,10 @@ export function HomePage() {
         {/* 2. WHAT WE DO — 7 CAPABILITIES */}
         <ServicesSection onSelectService={handleServiceSelect} />
 
-        {/* 3. WHY IVHORA + 80% DARK OXBLOOD STAT CALLOUT */}
+        {/* 3. ABOUT US — GOOD WORK STARTS WITH A SHARED POINT OF VIEW */}
+        <AboutSection />
+
+        {/* 4. WHY IVHORA + 80% DARK OXBLOOD STAT CALLOUT */}
         <WhyIvhoraSection />
 
         {/* 4. OUR PROCESS — 6 STEPS WITH FREE BADGE */}

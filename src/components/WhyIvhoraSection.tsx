@@ -19,7 +19,7 @@ function renderIcon(type: WhyItem['icon']) {
 
 export function WhyIvhoraSection() {
   return (
-    <section id="about" className="bg-white py-20 md:py-24">
+    <section id="why-ivhora" className="bg-white py-20 md:py-24 border-t border-[#E2D9D0]/70">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
         {/* Top Row: Heading Left, Narrative Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12 md:mb-14">
